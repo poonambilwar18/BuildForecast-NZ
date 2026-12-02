@@ -526,6 +526,7 @@ elif page == "Historical Trends":
             display = selected.sort_values("Date", ascending=False).copy()
             display["Date"] = display["Date"].dt.strftime("%B %Y")
             display = display.rename(columns={"Date": "Month", "Data_value": "Building consents"})
+            display = display.loc[:, ~display.columns.duplicated()].copy()
             st.dataframe(display, use_container_width=True, hide_index=True)
             st.download_button("Download selected history", selected.to_csv(index=False),
                                file_name="buildcast_historical_data.csv", mime="text/csv")
