@@ -18,29 +18,71 @@ BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR
 # ---------------- CUSTOM CSS ----------------
 
+# ---------------- CUSTOM CSS ----------------
+
 st.markdown("""
 <style>
-.main {
-    background-color: #F7F9FC;
+.stApp {
+    background: linear-gradient(135deg, #F2F5F7 0%, #E8EDF1 100%);
 }
+
 .block-container {
     padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1450px;
 }
+
+[data-testid="stSidebar"] {
+    background: #172B3A;
+}
+
+[data-testid="stSidebar"] * {
+    color: #FFFFFF !important;
+}
+
 h1, h2, h3 {
-    color: #17365D;
+    color: #203747;
+    font-weight: 700;
 }
+
+p, label {
+    color: #435564;
+}
+
 div[data-testid="stMetric"] {
-    background: white;
-    padding: 18px;
-    border: 1px solid #E5EAF1;
+    background: linear-gradient(145deg, #FFFFFF, #F5F8FA);
+    padding: 22px;
+    border: 1px solid #D8E1E8;
+    border-left: 4px solid #D99B2B;
     border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(23, 43, 58, 0.06);
 }
+
 div[data-testid="stMetricValue"] {
-    color: #17365D;
+    color: #203747;
+    font-weight: 700;
 }
+
+div[data-testid="stMetricLabel"] {
+    color: #607384;
+}
+
+[data-testid="stPlotlyChart"] {
+    background: #FFFFFF;
+    border: 1px solid #DFE6EC;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+hr {
+    border-color: #D5DEE5;
+}
+
 </style>
 """, unsafe_allow_html=True)
+
+
+
 
 
 # ---------------- LOAD DATA ----------------
