@@ -1,4 +1,6 @@
 
+%%writefile /content/drive/MyDrive/Construction_Project/app.py
+
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -112,81 +114,148 @@ st.divider()
 
 # ---------------- OVERVIEW ----------------
 
+# ---------------- OVERVIEW ----------------
+
 if page == "Overview":
 
-    st.subheader("Project Overview")
+    st.subheader("Construction Market Overview")
+    st.caption("Key insights from New Zealand residential building consents")
 
-    latest_value = int(history["Data_value"].iloc[-1])
+    # Key statistics
+    latest_row = history.iloc[-1]
+    peak_row = history.loc[history["Data_value"].idxmax()]
+
+    latest_value = int(latest_row["Data_value"])
     average_value = int(history["Data_value"].mean())
+    peak_value = int(peak_row["Data_value"])
+    total_records = len(history)
 
     best_model = comparison.loc[
         comparison["MAPE"].idxmin(), "Model"
     ]
 
+    # KPI Cards
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("Latest Monthly Consents", f"{latest_value:,}")
-    c2.metric("Average Monthly Consents", f"{average_value:,}")
-    c3.metric("Historical Records", f"{len(history):,}")
-    c4.metric("Best Model by MAPE", best_model)
+    c1.metric(
+        "Latest Monthly Consents",
+        f"{latest_value:,}",
+        help=f"Latest month: {latest_row['Date'].strftime('%B %Y')}"
+    )
+
+    c2.metric(
+        "Average Monthly Consents",
+        f"{average_value:,}"
+    )
+
+    c3.metric(
+        "Peak Monthly Consents",
+        f"{peak_value:,}",
+        help=f"Peak month: {peak_row['Date'].strftime('%B %Y')}"
+    )
+
+    c4.metric(
+        "Historical Records",
+        f"{total_records:,}"
+    )
 
     st.divider()
 
     st.subheader("Historical Building Consents")
 
-    fig = px.line(
+    fig = px.area(
         history,
         x="Date",
         y="Data_value",
-        title="Monthly Residential Building Consents",
+        title="New Zealand – Monthly Residential Building Consents",
         labels={
             "Date": "Year",
             "Data_value": "Number of Consents"
         }
     )
 
-    fig.update_traces(line_color="#2878B5", line_width=2)
+    fig.update_traces(
+        line_color="#2878B5",
+        fillcolor="rgba(40,120,181,0.12)"
+    )
+
     fig.update_layout(
         template="plotly_white",
-        hovermode="x unified"
+        hovermode="x unified",
+        height=420
     )
 
     st.plotly_chart(fig, use_container_width=True)
 
+    st.divider()
+
     left, right = st.columns(2)
 
     with left:
-        st.subheader("Model Comparison")
+        st.subheader("Model Performance")
 
         chart = px.bar(
-            comparison,
+            comparison.sort_values("MAPE"),
             x="Model",
             y="MAPE",
-            title="Forecast Error (MAPE)",
+            title="Forecast Error Comparison (MAPE)",
             color="MAPE",
-            color_continuous_scale="Blues"
+            color_continuous_scale="Blues",
+            text_auto=".2f"
         )
 
-        chart.update_layout(template="plotly_white")
+        chart.update_layout(
+            template="plotly_white",
+            height=350
+        )
+
         st.plotly_chart(chart, use_container_width=True)
 
+        st.info(f"Best model by MAPE: {best_model}")
+
     with right:
-        st.subheader("Future Forecast")
+        st.subheader("Next 12 Months Forecast")
 
         chart = px.line(
             forecast,
             x="Date",
             y="Forecasted_Consents",
             markers=True,
-            title="Next 12 Months Forecast"
+            title="Forecasted Residential Building Consents"
         )
 
-        chart.update_traces(line_color="#159D82")
-        chart.update_layout(template="plotly_white")
+        chart.update_traces(
+            line_color="#159D82",
+            line_width=3
+        )
+
+        chart.update_layout(
+            template="plotly_white",
+            height=350
+        )
+
         st.plotly_chart(chart, use_container_width=True)
 
+    st.divider()
 
-# ---------------- HISTORICAL TRENDS ----------------
+    st.subheader("Project Insight")
+
+    st.write(
+        f"""
+        - Historical dataset contains **{total_records:,} monthly records**.
+        - Latest recorded monthly consents: **{latest_value:,}**.
+        - Highest recorded monthly consents: **{peak_value:,}** 
+          in **{peak_row['Date'].strftime('%B %Y')}**.
+        - **{best_model}** achieved the lowest MAPE among the evaluated models.
+        """
+    )
+
+    st.caption(
+        "Note: Building consents represent approvals, not completed buildings. "
+        "Forecasts are estimates and should be interpreted with caution."
+    )
+
+# Historical Trends
 
 elif page == "Historical Trends":
 
