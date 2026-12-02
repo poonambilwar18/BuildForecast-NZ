@@ -20,88 +20,74 @@ DATA_DIR = BASE_DIR
 
 st.markdown("""
 <style>
-
-/* Main background */
 .stApp {
-    background-color: #F3F6FA;
-    color: #24364B;
+    background-color: #F0F5F2;
+    color: #253B32;
 }
 
-/* Main content */
 .block-container {
     max-width: 1450px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
-/* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #14283F;
+    background-color: #101D1B;
 }
 
 [data-testid="stSidebar"] * {
     color: #FFFFFF !important;
 }
 
-/* Headings */
 h1, h2, h3 {
-    color: #14283F !important;
-    font-weight: 700 !important;
+    color: #163B30 !important;
+    font-weight: 750 !important;
 }
 
-/* Normal text */
-p, label, .stMarkdown {
-    color: #34465A;
+p, label {
+    color: #40564C;
 }
 
-/* KPI cards */
 div[data-testid="stMetric"] {
-    background-color: #FFFFFF;
+    background: #FFFFFF;
     padding: 22px;
-    border: 1px solid #DCE4ED;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(20,40,63,0.07);
+    border: 1px solid #DCE9E1;
+    border-top: 4px solid #0B8F67;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(16, 50, 35, 0.06);
 }
 
 div[data-testid="stMetricLabel"] {
-    color: #52677D !important;
-    font-weight: 600;
+    color: #52685D !important;
 }
 
 div[data-testid="stMetricValue"] {
-    color: #14283F !important;
+    color: #087F5B !important;
     font-weight: 750;
 }
 
-/* Charts */
 div[data-testid="stPlotlyChart"] {
-    background-color: #FFFFFF;
-    border: 1px solid #DCE4ED;
-    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #DCE9E1;
+    border-radius: 14px;
     padding: 12px;
 }
 
-/* Buttons */
 .stButton button {
-    background-color: #087F8C;
-    color: #FFFFFF;
+    background: #087F5B;
+    color: white;
     border-radius: 8px;
     border: none;
 }
 
-/* Dividers */
 hr {
-    border-color: #DCE4ED;
+    border-color: #D8E5DC;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
 
-
-
-
-
+    
 # ---------------- LOAD DATA ----------------
 
 @st.cache_data
