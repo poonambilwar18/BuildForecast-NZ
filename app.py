@@ -25,126 +25,95 @@ DATA_DIR = BASE_DIR
 # =====================================================
 # 2. PROFESSIONAL THEME
 # =====================================================
-
 st.markdown("""
 <style>
 
-/* Main application */
+/* Main dashboard background */
 .stApp {
     background-color: #F3F6F4;
     color: #263A32;
 }
 
-.block-container {
-    max-width: 1500px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-}
-
 /* Main headings */
-h1, h2, h3, h4 {
+.stApp h1,
+.stApp h2,
+.stApp h3 {
     color: #173D30 !important;
-    font-weight: 700 !important;
 }
 
-/* Normal text */
+/* Main paragraph and labels */
 .stApp p,
-.stApp label,
-.stApp li {
-    color: #34483E;
-}
-
-/* Sidebar */
-[data-testid="stSidebar"] {
-    background-color: #142820;
-}
-
-[data-testid="stSidebar"] * {
-    color: #FFFFFF;
-}
-
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-    color: #D5E5DC !important;
-}
-
-/* Sidebar radio buttons */
-[data-testid="stSidebar"] [role="radiogroup"] label {
-    color: #FFFFFF !important;
-}
-
-/* Metric cards */
-div[data-testid="stMetric"] {
-    background-color: #FFFFFF;
-    border: 1px solid #DCE7DF;
-    border-left: 4px solid #07865D;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(20, 40, 32, 0.05);
-}
-
-div[data-testid="stMetricLabel"] {
-    color: #52675C !important;
-}
-
-div[data-testid="stMetricValue"] {
-    color: #087F5B !important;
-    font-weight: 750 !important;
-}
-
-/* Chart containers */
-div[data-testid="stPlotlyChart"] {
-    background-color: #FFFFFF;
-    border: 1px solid #DFE8E2;
-    border-radius: 12px;
-    padding: 10px;
-}
-
-/* Dataframes */
-div[data-testid="stDataFrame"] {
-    background-color: #FFFFFF;
-    border-radius: 10px;
-}
-
-/* Inputs */
-.stDateInput label,
-.stSelectbox label {
-    color: #263A32 !important;
-}
-
-.stDateInput input,
-.stSelectbox div[data-baseweb="select"] {
-    background-color: #FFFFFF;
+.stApp label {
     color: #263A32;
 }
 
-/* Buttons */
-.stButton button,
-.stDownloadButton button {
-    background-color: #087F5B;
+/* Sidebar background */
+[data-testid="stSidebar"] {
+    background-color: #142820 !important;
+}
+
+/* Sidebar text */
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label {
     color: #FFFFFF !important;
-    border: none;
-    border-radius: 8px;
+}
+
+/* Sidebar menu */
+[data-testid="stSidebar"] .stRadio label {
+    color: #FFFFFF !important;
     font-weight: 600;
 }
 
-.stButton button:hover,
-.stDownloadButton button:hover {
-    background-color: #065F46;
-    color: #FFFFFF !important;
+/* Sidebar divider */
+[data-testid="stSidebar"] hr {
+    border-color: #476456;
 }
 
-/* Dividers */
-hr {
-    border-color: #DCE7DF;
+/* KPI cards */
+div[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #D8E5DD;
+    padding: 18px;
+    border-radius: 12px;
 }
 
-/* Info boxes */
-div[data-testid="stAlert"] {
-    border-radius: 10px;
+div[data-testid="stMetric"] label {
+    color: #52675D !important;
+}
+
+div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+    color: #087A52 !important;
+}
+
+/* Charts and tables */
+div[data-testid="stPlotlyChart"],
+div[data-testid="stDataFrame"] {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+}
+
+/* Buttons */
+.stButton button {
+    background-color: #087A52;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+}
+
+/* Download buttons */
+.stDownloadButton button {
+    background-color: #087A52;
+    color: #FFFFFF;
+    border-radius: 8px;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # =====================================================
