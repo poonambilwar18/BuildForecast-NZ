@@ -184,8 +184,6 @@ st.divider()
 
 # ---------------- OVERVIEW ----------------
 
-# ---------------- OVERVIEW ----------------
-
 if page == "Overview":
 
     st.subheader("Construction Market Overview")
@@ -250,7 +248,7 @@ if page == "Overview":
     )
 
     fig.update_layout(
-        template="plotly_white",
+        template="plotly_Blue",
         hovermode="x unified",
         height=420
     )
