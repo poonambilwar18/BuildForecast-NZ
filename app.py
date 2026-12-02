@@ -239,8 +239,17 @@ elif page == "Historical Trends":
         fig.update_traces(line=dict(color="#42D5A0",width=2.5), hovertemplate="%{x|%B %Y}<br>%{y:,.0f} consents<extra></extra>")
         fig.update_layout(**PLOT_LAYOUT, height=410, xaxis_title="", yaxis_title="Building consents")
         st.plotly_chart(fig, use_container_width=True)
-        yearly = view.assign(Year=view["Date"].dt.year).groupby("Year",as_index=False)["Consents"].agg(["sum","mean","count"]).reset_index()
-        yearly.columns = ["Year","Total Consents","Monthly Average","Months"]
+        yearly = (
+            view.assign(Year=view["Date"].dt.year)
+            .groupby("Year", as_index=False)
+            .agg(
+                **{
+                    "Total Consents": ("Consents", "sum"),
+                    "Monthly Average": ("Consents", "mean"),
+                    "Months": ("Consents", "count"),
+                }
+            )
+        )
         yearly["Total Consents"] = yearly["Total Consents"].round(0).astype(int)
         yearly["Monthly Average"] = yearly["Monthly Average"].round(1)
         st.markdown("**Year-by-year summary**")
