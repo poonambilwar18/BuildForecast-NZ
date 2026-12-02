@@ -20,71 +20,98 @@ DATA_DIR = BASE_DIR
 
 st.markdown("""
 <style>
+
+/* Main background */
 .stApp {
-    background-color: #F0F5F2;
-    color: #253B32;
+    background-color: #F0F4F1;
+    color: #1D3028;
 }
 
-.block-container {
-    max-width: 1450px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+/* Main text */
+.stApp p,
+.stApp label,
+.stApp span,
+.stApp li,
+.stApp .stMarkdown {
+    color: #263B32;
 }
 
+/* Headings */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: #173D30 !important;
+}
+
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #101D1B;
+    background-color: #142820;
 }
 
-[data-testid="stSidebar"] * {
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] div {
     color: #FFFFFF !important;
 }
 
-h1, h2, h3 {
-    color: #163B30 !important;
-    font-weight: 750 !important;
+/* Sidebar navigation */
+[data-testid="stSidebar"] input {
+    color: #173D30 !important;
 }
 
-p, label {
-    color: #40564C;
-}
-
+/* KPI cards */
 div[data-testid="stMetric"] {
-    background: #FFFFFF;
-    padding: 22px;
-    border: 1px solid #DCE9E1;
-    border-top: 4px solid #0B8F67;
-    border-radius: 14px;
-    box-shadow: 0 5px 18px rgba(16, 50, 35, 0.06);
+    background-color: #FFFFFF;
+    padding: 20px;
+    border: 1px solid #D7E5DC;
+    border-top: 4px solid #07865D;
+    border-radius: 12px;
 }
 
 div[data-testid="stMetricLabel"] {
-    color: #52685D !important;
+    color: #53685D !important;
 }
 
 div[data-testid="stMetricValue"] {
     color: #087F5B !important;
-    font-weight: 750;
 }
 
+/* Charts */
 div[data-testid="stPlotlyChart"] {
-    background: #FFFFFF;
-    border: 1px solid #DCE9E1;
-    border-radius: 14px;
-    padding: 12px;
+    background-color: #FFFFFF;
+    border: 1px solid #D7E5DC;
+    border-radius: 12px;
+    padding: 10px;
 }
 
+/* Input fields */
+.stDateInput label {
+    color: #263B32 !important;
+}
+
+.stDateInput input {
+    color: #173D30 !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Buttons */
 .stButton button {
-    background: #087F5B;
-    color: white;
+    background-color: #087F5B;
+    color: #FFFFFF !important;
     border-radius: 8px;
-    border: none;
 }
 
+/* Divider */
 hr {
-    border-color: #D8E5DC;
+    border-color: #D7E5DC;
 }
+
 </style>
 """, unsafe_allow_html=True)
+
+
 
 
     
