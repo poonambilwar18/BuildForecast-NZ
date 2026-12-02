@@ -18,68 +18,88 @@ BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR
 # ---------------- CUSTOM CSS ----------------
 
-# ---------------- CUSTOM CSS ----------------
+
+# ---------------- PREMIUM PROFESSIONAL CSS ----------------
 
 st.markdown("""
 <style>
+
+/* Main background */
 .stApp {
-    background: linear-gradient(135deg, #F2F5F7 0%, #E8EDF1 100%);
+    background-color: #F3F6FA;
+    color: #24364B;
 }
 
+/* Main content */
 .block-container {
+    max-width: 1450px;
     padding-top: 2rem;
     padding-bottom: 3rem;
-    max-width: 1450px;
 }
 
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background: #172B3A;
+    background-color: #14283F;
 }
 
 [data-testid="stSidebar"] * {
     color: #FFFFFF !important;
 }
 
+/* Headings */
 h1, h2, h3 {
-    color: #203747;
-    font-weight: 700;
+    color: #14283F !important;
+    font-weight: 700 !important;
 }
 
-p, label {
-    color: #435564;
+/* Normal text */
+p, label, .stMarkdown {
+    color: #34465A;
 }
 
+/* KPI cards */
 div[data-testid="stMetric"] {
-    background: linear-gradient(145deg, #FFFFFF, #F5F8FA);
+    background-color: #FFFFFF;
     padding: 22px;
-    border: 1px solid #D8E1E8;
-    border-left: 4px solid #D99B2B;
+    border: 1px solid #DCE4ED;
     border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(23, 43, 58, 0.06);
-}
-
-div[data-testid="stMetricValue"] {
-    color: #203747;
-    font-weight: 700;
+    box-shadow: 0 3px 12px rgba(20,40,63,0.07);
 }
 
 div[data-testid="stMetricLabel"] {
-    color: #607384;
+    color: #52677D !important;
+    font-weight: 600;
 }
 
-[data-testid="stPlotlyChart"] {
-    background: #FFFFFF;
-    border: 1px solid #DFE6EC;
+div[data-testid="stMetricValue"] {
+    color: #14283F !important;
+    font-weight: 750;
+}
+
+/* Charts */
+div[data-testid="stPlotlyChart"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE4ED;
     border-radius: 12px;
-    padding: 10px;
+    padding: 12px;
 }
 
+/* Buttons */
+.stButton button {
+    background-color: #087F8C;
+    color: #FFFFFF;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Dividers */
 hr {
-    border-color: #D5DEE5;
+    border-color: #DCE4ED;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
 
 
 
